@@ -3,6 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 # Set environment variables for tests
+os.environ["ENV"] = "test"
 os.environ["RELAY_SHARED_KEY"] = "0123456789abcdef0123456789abcdef"
 os.environ["GOOGLE_CLIENT_ID"] = "test-client-id"
 os.environ["ALLOWED_EMAILS"] = "funseul@naver.com,seulki0724@gmail.com"

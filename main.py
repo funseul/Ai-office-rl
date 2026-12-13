@@ -142,7 +142,10 @@ def auth_google(req: GoogleAuthRequest):
     
     # In test mode, allow test token format "test:email@domain.com"
     if credential.startswith("test:"):
-        email = credential.split("test:", 1)[1]
+        if os.environ.get("ENV") == "test":
+            email = credential.split("test:", 1)[1]
+        else:
+            raise HTTPException(status_code=401, detail="Test auth disabled in production")
     else:
         try:
             from google.oauth2 import id_token
@@ -167,8 +170,7 @@ def auth_google(req: GoogleAuthRequest):
     return {
         "ok": True,
         "email": email,
-        "token": token,
-        "api_key": os.environ.get("RELAY_SHARED_KEY", RELAY_SHARED_KEY)
+        "token": token
     }
 
 @app.get("/api/muse-chat/signal")
